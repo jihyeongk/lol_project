@@ -1,0 +1,40 @@
+
+[TOP] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 1,043
+  조건 A: Ridge R2 0.141 | LightGBM R2 0.141
+  조건 B: Ridge R2 0.100 | LightGBM R2 0.099
+  조건 C: Ridge R2 0.141 | LightGBM R2 0.141
+  조건 D: Ridge R2 0.141 | LightGBM R2 0.141
+  조건 E: Ridge R2 0.141 | LightGBM R2 0.142
+  조건 F: Ridge R2 0.130 | LightGBM R2 0.128
+
+[JUNGLE] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 1,088
+  조건 A: Ridge R2 0.087 | LightGBM R2 0.088
+  조건 B: Ridge R2 0.088 | LightGBM R2 0.088
+  조건 C: Ridge R2 0.102 | LightGBM R2 0.103
+  조건 D: Ridge R2 0.102 | LightGBM R2 0.101
+  조건 G: Ridge R2 0.105 | LightGBM R2 0.104
+  조건 F: Ridge R2 0.102 | LightGBM R2 0.100
+
+[MIDDLE] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 1,020
+  조건 A: Ridge R2 0.100 | LightGBM R2 0.100
+  조건 B: Ridge R2 0.070 | LightGBM R2 0.069
+  조건 C: Ridge R2 0.102 | LightGBM R2 0.102
+  조건 D: Ridge R2 0.102 | LightGBM R2 0.102
+  조건 F: Ridge R2 0.092 | LightGBM R2 0.089
+
+[BOTTOM] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 1,065
+  조건 A: Ridge R2 0.090 | LightGBM R2 0.090
+  조건 B: Ridge R2 0.048 | LightGBM R2 0.047
+  조건 C: Ridge R2 0.091 | LightGBM R2 0.091
+  조건 D: Ridge R2 0.091 | LightGBM R2 0.091
+  조건 F: Ridge R2 0.071 | LightGBM R2 0.069
+
+[UTILITY] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 601
+  조건 A: Ridge R2 0.065 | LightGBM R2 0.065
+  조건 B: Ridge R2 0.016 | LightGBM R2 0.016
+  조건 C: Ridge R2 0.064 | LightGBM R2 0.064
+  조건 D: Ridge R2 0.071 | LightGBM R2 0.071
+  조건 F: Ridge R2 0.051 | LightGBM R2 0.049
+  조건 H: Ridge R2 0.025 | LightGBM R2 0.026
+
+저장 위치: /tmp/proj/results
