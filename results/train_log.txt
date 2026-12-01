@@ -1,0 +1,197 @@
+
+[TOP 5-10분] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 643
+  조건 A: Ridge R2 0.115 | LightGBM R2 0.116
+  조건 B: Ridge R2 0.069 | LightGBM R2 0.067
+  조건 C: Ridge R2 0.115 | LightGBM R2 0.116
+  조건 D: Ridge R2 0.119 | LightGBM R2 0.120
+  조건 E: Ridge R2 0.119 | LightGBM R2 0.120
+  조건 F: Ridge R2 0.105 | LightGBM R2 0.103
+
+[TOP 10-14분] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 790
+  조건 A: Ridge R2 0.164 | LightGBM R2 0.164
+  조건 B: Ridge R2 0.133 | LightGBM R2 0.133
+  조건 C: Ridge R2 0.167 | LightGBM R2 0.167
+  조건 D: Ridge R2 0.167 | LightGBM R2 0.167
+  조건 E: Ridge R2 0.167 | LightGBM R2 0.167
+  조건 F: Ridge R2 0.159 | LightGBM R2 0.158
+
+[TOP 14-20분] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 1,043
+  조건 A: Ridge R2 0.141 | LightGBM R2 0.141
+  조건 B: Ridge R2 0.100 | LightGBM R2 0.099
+  조건 C: Ridge R2 0.141 | LightGBM R2 0.141
+  조건 D: Ridge R2 0.141 | LightGBM R2 0.141
+  조건 E: Ridge R2 0.141 | LightGBM R2 0.142
+  조건 F: Ridge R2 0.130 | LightGBM R2 0.128
+
+[TOP 20-25분] 학습 34,582 / 검증 11,488 / 평가 11,354행, 타겟 표준편차 1,024
+  조건 A: Ridge R2 0.090 | LightGBM R2 0.090
+  조건 B: Ridge R2 0.058 | LightGBM R2 0.056
+  조건 C: Ridge R2 0.090 | LightGBM R2 0.090
+  조건 D: Ridge R2 0.091 | LightGBM R2 0.090
+  조건 E: Ridge R2 0.092 | LightGBM R2 0.091
+  조건 F: Ridge R2 0.094 | LightGBM R2 0.093
+
+[TOP 25-30분] 학습 16,596 / 검증 5,494 / 평가 5,592행, 타겟 표준편차 1,219
+  조건 A: Ridge R2 0.057 | LightGBM R2 0.053
+  조건 B: Ridge R2 0.062 | LightGBM R2 0.061
+  조건 C: Ridge R2 0.068 | LightGBM R2 0.062
+  조건 D: Ridge R2 0.068 | LightGBM R2 0.063
+  조건 E: Ridge R2 0.068 | LightGBM R2 0.064
+  조건 F: Ridge R2 0.069 | LightGBM R2 0.070
+
+[JUNGLE 5-10분] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 624
+  조건 A: Ridge R2 0.023 | LightGBM R2 0.022
+  조건 B: Ridge R2 0.019 | LightGBM R2 0.017
+  조건 C: Ridge R2 0.027 | LightGBM R2 0.027
+  조건 D: Ridge R2 0.030 | LightGBM R2 0.029
+  조건 G: Ridge R2 0.031 | LightGBM R2 0.029
+  조건 F: Ridge R2 0.028 | LightGBM R2 0.027
+
+[JUNGLE 10-14분] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 689
+  조건 A: Ridge R2 0.042 | LightGBM R2 0.042
+  조건 B: Ridge R2 0.034 | LightGBM R2 0.034
+  조건 C: Ridge R2 0.048 | LightGBM R2 0.048
+  조건 D: Ridge R2 0.048 | LightGBM R2 0.047
+  조건 G: Ridge R2 0.054 | LightGBM R2 0.053
+  조건 F: Ridge R2 0.046 | LightGBM R2 0.044
+
+[JUNGLE 14-20분] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 1,088
+  조건 A: Ridge R2 0.087 | LightGBM R2 0.088
+  조건 B: Ridge R2 0.088 | LightGBM R2 0.088
+  조건 C: Ridge R2 0.102 | LightGBM R2 0.103
+  조건 D: Ridge R2 0.102 | LightGBM R2 0.101
+  조건 G: Ridge R2 0.105 | LightGBM R2 0.106
+  조건 F: Ridge R2 0.101 | LightGBM R2 0.100
+
+[JUNGLE 20-25분] 학습 34,582 / 검증 11,488 / 평가 11,354행, 타겟 표준편차 1,050
+  조건 A: Ridge R2 0.089 | LightGBM R2 0.088
+  조건 B: Ridge R2 0.076 | LightGBM R2 0.075
+  조건 C: Ridge R2 0.094 | LightGBM R2 0.094
+  조건 D: Ridge R2 0.094 | LightGBM R2 0.093
+  조건 G: Ridge R2 0.097 | LightGBM R2 0.095
+  조건 F: Ridge R2 0.084 | LightGBM R2 0.083
+
+[JUNGLE 25-30분] 학습 16,596 / 검증 5,494 / 평가 5,592행, 타겟 표준편차 1,228
+  조건 A: Ridge R2 0.091 | LightGBM R2 0.088
+  조건 B: Ridge R2 0.091 | LightGBM R2 0.089
+  조건 C: Ridge R2 0.105 | LightGBM R2 0.103
+  조건 D: Ridge R2 0.105 | LightGBM R2 0.104
+  조건 G: Ridge R2 0.108 | LightGBM R2 0.106
+  조건 F: Ridge R2 0.097 | LightGBM R2 0.095
+
+[MIDDLE 5-10분] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 580
+  조건 A: Ridge R2 0.039 | LightGBM R2 0.039
+  조건 B: Ridge R2 0.023 | LightGBM R2 0.022
+  조건 C: Ridge R2 0.040 | LightGBM R2 0.040
+  조건 D: Ridge R2 0.043 | LightGBM R2 0.042
+  조건 F: Ridge R2 0.040 | LightGBM R2 0.038
+
+[MIDDLE 10-14분] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 693
+  조건 A: Ridge R2 0.069 | LightGBM R2 0.068
+  조건 B: Ridge R2 0.054 | LightGBM R2 0.052
+  조건 C: Ridge R2 0.074 | LightGBM R2 0.072
+  조건 D: Ridge R2 0.074 | LightGBM R2 0.073
+  조건 F: Ridge R2 0.064 | LightGBM R2 0.063
+
+[MIDDLE 14-20분] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 1,020
+  조건 A: Ridge R2 0.100 | LightGBM R2 0.100
+  조건 B: Ridge R2 0.070 | LightGBM R2 0.069
+  조건 C: Ridge R2 0.102 | LightGBM R2 0.102
+  조건 D: Ridge R2 0.102 | LightGBM R2 0.102
+  조건 F: Ridge R2 0.092 | LightGBM R2 0.089
+
+[MIDDLE 20-25분] 학습 34,582 / 검증 11,488 / 평가 11,354행, 타겟 표준편차 990
+  조건 A: Ridge R2 0.061 | LightGBM R2 0.060
+  조건 B: Ridge R2 0.047 | LightGBM R2 0.047
+  조건 C: Ridge R2 0.063 | LightGBM R2 0.062
+  조건 D: Ridge R2 0.063 | LightGBM R2 0.062
+  조건 F: Ridge R2 0.056 | LightGBM R2 0.055
+
+[MIDDLE 25-30분] 학습 16,596 / 검증 5,494 / 평가 5,592행, 타겟 표준편차 1,191
+  조건 A: Ridge R2 0.046 | LightGBM R2 0.044
+  조건 B: Ridge R2 0.049 | LightGBM R2 0.048
+  조건 C: Ridge R2 0.057 | LightGBM R2 0.053
+  조건 D: Ridge R2 0.057 | LightGBM R2 0.053
+  조건 F: Ridge R2 0.056 | LightGBM R2 0.056
+
+[BOTTOM 5-10분] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 648
+  조건 A: Ridge R2 0.059 | LightGBM R2 0.059
+  조건 B: Ridge R2 0.018 | LightGBM R2 0.017
+  조건 C: Ridge R2 0.059 | LightGBM R2 0.059
+  조건 D: Ridge R2 0.061 | LightGBM R2 0.061
+  조건 F: Ridge R2 0.055 | LightGBM R2 0.056
+
+[BOTTOM 10-14분] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 762
+  조건 A: Ridge R2 0.115 | LightGBM R2 0.114
+  조건 B: Ridge R2 0.057 | LightGBM R2 0.057
+  조건 C: Ridge R2 0.116 | LightGBM R2 0.114
+  조건 D: Ridge R2 0.117 | LightGBM R2 0.114
+  조건 F: Ridge R2 0.100 | LightGBM R2 0.100
+
+[BOTTOM 14-20분] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 1,065
+  조건 A: Ridge R2 0.090 | LightGBM R2 0.090
+  조건 B: Ridge R2 0.048 | LightGBM R2 0.047
+  조건 C: Ridge R2 0.091 | LightGBM R2 0.091
+  조건 D: Ridge R2 0.091 | LightGBM R2 0.091
+  조건 F: Ridge R2 0.071 | LightGBM R2 0.069
+
+[BOTTOM 20-25분] 학습 34,582 / 검증 11,488 / 평가 11,354행, 타겟 표준편차 1,074
+  조건 A: Ridge R2 0.058 | LightGBM R2 0.057
+  조건 B: Ridge R2 0.026 | LightGBM R2 0.026
+  조건 C: Ridge R2 0.058 | LightGBM R2 0.057
+  조건 D: Ridge R2 0.059 | LightGBM R2 0.057
+  조건 F: Ridge R2 0.042 | LightGBM R2 0.042
+
+[BOTTOM 25-30분] 학습 16,596 / 검증 5,494 / 평가 5,592행, 타겟 표준편차 1,291
+  조건 A: Ridge R2 0.052 | LightGBM R2 0.051
+  조건 B: Ridge R2 0.028 | LightGBM R2 0.027
+  조건 C: Ridge R2 0.053 | LightGBM R2 0.053
+  조건 D: Ridge R2 0.058 | LightGBM R2 0.055
+  조건 F: Ridge R2 0.046 | LightGBM R2 0.041
+
+[UTILITY 5-10분] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 422
+  조건 A: Ridge R2 0.020 | LightGBM R2 0.019
+  조건 B: Ridge R2 0.006 | LightGBM R2 0.005
+  조건 C: Ridge R2 0.020 | LightGBM R2 0.019
+  조건 D: Ridge R2 0.035 | LightGBM R2 0.035
+  조건 F: Ridge R2 0.035 | LightGBM R2 0.034
+  조건 H: Ridge R2 0.010 | LightGBM R2 0.010
+  조건 I: Ridge R2 0.039 | LightGBM R2 0.038
+
+[UTILITY 10-14분] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 440
+  조건 A: Ridge R2 0.030 | LightGBM R2 0.029
+  조건 B: Ridge R2 0.011 | LightGBM R2 0.010
+  조건 C: Ridge R2 0.031 | LightGBM R2 0.030
+  조건 D: Ridge R2 0.038 | LightGBM R2 0.036
+  조건 F: Ridge R2 0.035 | LightGBM R2 0.034
+  조건 H: Ridge R2 0.013 | LightGBM R2 0.011
+  조건 I: Ridge R2 0.039 | LightGBM R2 0.036
+
+[UTILITY 14-20분] 학습 44,330 / 검증 14,776 / 평가 14,778행, 타겟 표준편차 601
+  조건 A: Ridge R2 0.065 | LightGBM R2 0.065
+  조건 B: Ridge R2 0.016 | LightGBM R2 0.016
+  조건 C: Ridge R2 0.064 | LightGBM R2 0.064
+  조건 D: Ridge R2 0.071 | LightGBM R2 0.071
+  조건 F: Ridge R2 0.057 | LightGBM R2 0.056
+  조건 H: Ridge R2 0.025 | LightGBM R2 0.026
+  조건 I: Ridge R2 0.074 | LightGBM R2 0.072
+
+[UTILITY 20-25분] 학습 34,582 / 검증 11,488 / 평가 11,354행, 타겟 표준편차 574
+  조건 A: Ridge R2 0.065 | LightGBM R2 0.065
+  조건 B: Ridge R2 0.025 | LightGBM R2 0.023
+  조건 C: Ridge R2 0.066 | LightGBM R2 0.064
+  조건 D: Ridge R2 0.072 | LightGBM R2 0.069
+  조건 F: Ridge R2 0.066 | LightGBM R2 0.065
+  조건 H: Ridge R2 0.037 | LightGBM R2 0.037
+  조건 I: Ridge R2 0.073 | LightGBM R2 0.071
+
+[UTILITY 25-30분] 학습 16,596 / 검증 5,494 / 평가 5,592행, 타겟 표준편차 771
+  조건 A: Ridge R2 0.041 | LightGBM R2 0.041
+  조건 B: Ridge R2 0.056 | LightGBM R2 0.056
+  조건 C: Ridge R2 0.067 | LightGBM R2 0.066
+  조건 D: Ridge R2 0.069 | LightGBM R2 0.066
+  조건 F: Ridge R2 0.071 | LightGBM R2 0.071
+  조건 H: Ridge R2 0.030 | LightGBM R2 0.032
+  조건 I: Ridge R2 0.049 | LightGBM R2 0.046
+
+저장 위치: /tmp/proj3/results
