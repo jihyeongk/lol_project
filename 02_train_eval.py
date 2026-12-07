@@ -2,7 +2,6 @@
 2~3단계: 데이터 점검 + 학습·평가
 
 data/processed/{POSITION}.csv 를 읽어
-포지션 x 구간(5→10 ... 25→30분) x 조건마다 기준선 / Ridge / LightGBM 을 학습하고 평가한다.
 
 실행: lol_project 폴더에서
     python 02_train_eval.py
@@ -29,8 +28,6 @@ warnings.filterwarnings("ignore")  # LightGBM의 반복 경고 숨기기
 
 SEED = 42
 POSITIONS = ["TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY"]
-WINDOWS = ["5-10", "10-14", "14-20", "20-25", "25-30"]  # 01_build_dataset.py의 구간
-JG = ["prox_top_diff", "prox_mid_diff", "prox_bot_diff", "ka_diff"]
 SUP = ["ward_placed_diff", "ward_kill_diff", "ka_diff"]
 
 
@@ -49,17 +46,13 @@ def conditions(pos):
     if pos == "JUNGLE":
         c["G"] = ["gold_diff", "xp_diff"] + JG
         f = f + JG
-    if pos == "UTILITY":
-        f = f + SUP
     c["F"] = f
     if pos == "UTILITY":
         c["H"] = SUP
-        c["I"] = SUP + ["gold_diff", "dmg_dealt_diff"]
     return c
 
 
 # 포지션별로 "가장 많은 피처를 쓰는 대표 조건" (그림 3~7에서 사용)
-MAIN = {"TOP": "E", "JUNGLE": "G", "MIDDLE": "D", "BOTTOM": "D", "UTILITY": "I"}
 
 
 def split_matches(match_ids):
@@ -139,11 +132,7 @@ def main():
     split = None
 
     for pos in POSITIONS:
-      full = pd.read_csv(os.path.join(args.data, f"{pos}.csv"))
       if split is None:
-          split = split_matches(full["matchId"])  # 경기 단위 분할은 모든 구간·포지션에 공통
-      for win in WINDOWS:
-        df = full[full.window == win]
         tr = df[df.matchId.isin(split[0])].reset_index(drop=True)
         va = df[df.matchId.isin(split[1])].reset_index(drop=True)
         te = df[df.matchId.isin(split[2])].reset_index(drop=True)
@@ -151,12 +140,9 @@ def main():
         # ---- 데이터 점검 ----
         y = df["y"]
         checks.append({
-            "position": pos, "window": win, "rows": len(df), "matches": df.matchId.nunique(),
             "missing": int(df.isna().sum().sum()), "y_mean": y.mean(), "y_sd": y.std(),
             "y_p01": y.quantile(.01), "y_p99": y.quantile(.99),
             "train_rows": len(tr), "val_rows": len(va), "test_rows": len(te)})
-        print(f"\n[{pos} {win}분] 학습 {len(tr):,} / 검증 {len(va):,} / 평가 {len(te):,}행, "
-              f"타겟 표준편차 {y.std():,.0f}", flush=True)
 
         preds = {"baseline": np.zeros(len(te))}
         for cname, cols in conditions(pos).items():
@@ -167,13 +153,10 @@ def main():
             gbm = fit_lgbm(Xtr, ytr, Xva, yva)
             preds[f"Ridge|{cname}"] = pred_ridge(rid, Xte)
             preds[f"LightGBM|{cname}"] = pred_lgbm(gbm, Xte)
-            models[(pos, win, cname)] = {"cols": cols, "ridge": rid, "lgbm": gbm}
 
             for c, w in zip(cols, rid["model"].coef_):
-                coefs.append({"position": pos, "window": win, "condition": cname, "feature": c,
                               "coef_per_sd": w, "alpha": rid["alpha"]})
             print(f"  조건 {cname}: Ridge R2 {r2(te.y.to_numpy(), preds[f'Ridge|{cname}']):.3f}"
-                  f" | LightGBM R2 {r2(te.y.to_numpy(), preds[f'LightGBM|{cname}']):.3f}", flush=True)
 
         # ---- 평가 지표 + 부트스트랩 ----
         yte = te["y"].to_numpy(float)
@@ -182,7 +165,6 @@ def main():
             model, cname = (key.split("|") + ["-"])[:2]
             lo, hi = np.percentile(boot[key], [2.5, 97.5])
             results.append({
-                "position": pos, "window": win, "condition": cname, "model": model,
                 "n_features": 0 if model == "baseline" else len(conditions(pos)[cname]),
                 "RMSE": np.sqrt(np.mean((yte - p) ** 2)), "MAE": np.mean(np.abs(yte - p)),
                 "R2": r2(yte, p), "R2_lo": lo, "R2_hi": hi})
@@ -193,14 +175,12 @@ def main():
                     continue
                 d = boot[f"{model}|{cname}"] - boot[base]
                 deltas.append({
-                    "position": pos, "window": win, "model": model, "condition": cname,
                     "dR2": r2(yte, preds[f"{model}|{cname}"]) - r2(yte, preds[base]),
                     "dR2_lo": np.percentile(d, 2.5), "dR2_hi": np.percentile(d, 97.5)})
 
         main_c = MAIN[pos]
         pr = te[["matchId", "teamId", "win", "y"]].copy()
         pr["position"] = pos
-        pr["window"] = win
         pr["condition"] = main_c
         pr["pred_ridge"] = preds[f"Ridge|{main_c}"]
         pr["pred_lgbm"] = preds[f"LightGBM|{main_c}"]
