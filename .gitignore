@@ -1,0 +1,6 @@
+# 원본 경기 데이터 (약 66GB, git에 올리지 않음)
+match_data/
+
+# 파이썬 캐시
+__pycache__/
+*.pyc

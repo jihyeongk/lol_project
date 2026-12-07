@@ -4,6 +4,11 @@
 match_*.json / timeline_*.json 원본을 한 번 읽어서
 "선수 한 명 = 한 행"인 포지션별 CSV로 저장한다.
 
+- 구간별 모델: 5→10, 10→14, 14→20, 20→25, 25→30분 (WINDOWS)
+- 25·30분 구간은 그 시점까지 진행된 경기만 포함
+- 피처: 구간 시작 시점(t0) 프레임 값 (Readme 2.2)
+- 타겟: [t1분 골드 차이] - [t0분 골드 차이] (Readme 2.1)
+- 한 선수가 구간마다 한 행씩, window 열로 구분
 - 모든 차이 값은 "본인 - 같은 포지션 상대"
 
 실행: lol_project 폴더에서
@@ -25,6 +30,10 @@ from datetime import datetime, timedelta, timezone
 # ----------------------------------------------------------------------------
 # 설정
 # ----------------------------------------------------------------------------
+# 구간별 모델: (피처 시점, 타겟 시점). 피처는 시작 시점 값, 타겟은 그 구간 동안의 골드 차이 변화
+# 25분·30분 구간은 그 시점까지 진행된 경기만 들어간다 (긴 경기만 남는다는 점에 주의)
+WINDOWS = [(5, 10), (10, 14), (14, 20), (20, 25), (25, 30)]
+MIN_FRAMES = 21           # 모든 경기는 최소 20분 프레임까지 있어야 한다
 MIN_DURATION_SEC = 1200   # 20분 이상 경기만
 QUEUE_ID = 420            # 솔로랭크
 KST = timezone(timedelta(hours=9))
@@ -38,7 +47,10 @@ POSITIONS = ["TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY"]
 LANES = {"top": ["TOP"], "mid": ["MIDDLE"], "bot": ["BOTTOM", "UTILITY"]}
 
 COMMON_COLS = ["gold_diff", "xp_diff", "cs_diff", "dmg_dealt_diff", "dmg_taken_diff"]
+# 처치 관여(ka_diff): 킬 또는 어시스트로 관여한 모든 처치 (상대 정글러 포함 → 역갱·정글 교전도 반영). 정글·서포터 공통 정의
+JUNGLE_COLS = ["prox_top_diff", "prox_mid_diff", "prox_bot_diff", "ka_diff"]
 SUPPORT_COLS = ["ward_placed_diff", "ward_kill_diff", "ka_diff"]
+META_COLS = ["window", "t_start", "t_end", "matchId", "teamId", "championName", "win", "gameCreation", "gameDuration"]
 
 try:
     import orjson  # 있으면 JSON 읽기가 훨씬 빠르다 (pip install orjson)
@@ -71,20 +83,32 @@ def position_xy(frame, pid):
     return p["x"], p["y"]
 
 
+def player_raw(frames, events, pid, enemy, position, t0, t1):
+    """선수 한 명의 '본인 값'을 계산한다 (피처는 t0분, 타겟용 골드는 t1분). 차이는 나중에 상대 값과 빼서 만든다."""
+    f14 = frames[t0]
+    prox_frames = range(2, t0 + 1)  # 2분~t0분 (0~1분은 우물 출발이라 제외)
     raw = {
         "gold": frame_value(f14, pid, "totalGold"),
         "xp": frame_value(f14, pid, "xp"),
         "cs": frame_value(f14, pid, "cs"),
         "dmg_dealt": frame_value(f14, pid, "dmg_dealt"),
         "dmg_taken": frame_value(f14, pid, "dmg_taken"),
+        "gold_target": frame_value(frames[t1], pid, "totalGold"),
     }
 
     if position == "JUNGLE":
+        # 적 라인 인접률: 2~t0분 프레임 중 상대 라이너 반경 1,500 이내 비율
         for lane, roles in LANES.items():
             near = 0
+            for k in prox_frames:
                 me = position_xy(frames[k], pid)
                 if any(math.dist(me, position_xy(frames[k], enemy[r])) < PROX_RADIUS for r in roles):
                     near += 1
+            raw[f"prox_{lane}"] = near / len(prox_frames)
+    if position in ("JUNGLE", "UTILITY"):
+        # 처치 관여: t0분까지 킬 또는 어시스트로 관여한 모든 처치 수
+        raw["ka"] = sum(1 for e in events if e["type"] == "CHAMPION_KILL"
+                        and (e.get("killerId") == pid or pid in e.get("assistingParticipantIds", [])))
 
     if position == "UTILITY":
         raw["ward_placed"] = sum(1 for e in events if e["type"] == "WARD_PLACED"
@@ -101,6 +125,7 @@ def make_row(me, opp, position):
         "cs_diff": me["cs"] - opp["cs"],
         "dmg_dealt_diff": me["dmg_dealt"] - opp["dmg_dealt"],
         "dmg_taken_diff": me["dmg_taken"] - opp["dmg_taken"],
+        # 타겟: [t1분 골드 차이] - [t0분 골드 차이]
         "y": (me["gold_target"] - opp["gold_target"]) - (me["gold"] - opp["gold"]),
     }
     if position == "JUNGLE":
@@ -131,6 +156,7 @@ def process_match(match, timeline, stats, use_date_filter):
         stats["제외: 20분 미만"] += 1
         return None
     frames = timeline["info"]["frames"]
+    if len(frames) < MIN_FRAMES:
         stats["제외: 프레임 부족"] += 1
         return None
 
@@ -146,15 +172,25 @@ def process_match(match, timeline, stats, use_date_filter):
         stats["제외: 포지션 정보 이상"] += 1
         return None
 
+    all_events = [e for f in frames for e in f["events"]]
     rows = {pos: [] for pos in POSITIONS}
+    for t0, t1 in WINDOWS:
+      if len(frames) <= t1:  # 이 구간 끝까지 진행되지 않은 경기는 이 구간에서만 뺀다
+          stats[f"구간 {t0}-{t1}분 제외: 경기가 그 전에 끝남"] += 1
+          continue
+      stats[f"구간 {t0}-{t1}분 사용 경기"] += 1
+      cutoff = frames[t0]["timestamp"]
+      events = [e for e in all_events if e["timestamp"] <= cutoff]
       for pos in POSITIONS:
         raws = {}
         for team in (100, 200):
             enemy_team = 300 - team
             enemy = {r: slot[(enemy_team, r)]["participantId"] for r in POSITIONS}
+            raws[team] = player_raw(frames, events, slot[(team, pos)]["participantId"], enemy, pos, t0, t1)
         for team in (100, 200):
             p = slot[(team, pos)]
             row = {
+                "window": f"{t0}-{t1}", "t_start": t0, "t_end": t1,
                 "matchId": match["metadata"]["matchId"],
                 "teamId": team,
                 "championName": p["championName"],
